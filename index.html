@@ -3,179 +3,267 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>최명우의 웹 프로그래밍 실습 홈페이지</title>
+    <title>최명우의 웹 프로그래밍 포트폴리오</title>
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
+    
     <style>
-        /* 1. 전체 기본 설정 */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            font-family: '맑은 고딕', sans-serif;
-            background-color: #ecf0f1; /* 부드러운 회색 배경 */
-            margin: 0;
-            padding: 0;
-        }
-
-        /* 2. 전체 레이아웃 (가운데 정렬) */
-        #page-wrapper {
-            width: 900px;
-            margin: 40px auto; /* 위아래 여백 40px, 좌우 중앙 정렬 */
-            background-color: white;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1); /* 그림자 효과 */
-            border-radius: 8px;
-            overflow: hidden; /* float 해제용 */
-        }
-
-        /* 3. 헤더 영역 (기존 작성하신 h1 스타일 응용) */
-        header {
-            background-color: #2c3e50; /* 다크 네이비 */
-            padding: 30px;
-            text-align: center;
-        }
-        header h1 {
-            color: white;
-            margin: 0;
-            font-size: 28px;
-        }
-        header p {
-            color: #bdc3c7;
-            margin-top: 10px;
-            margin-bottom: 0;
-        }
-
-        /* 4. 본문 영역 */
-        #content {
-            padding: 30px;
-            overflow: hidden; /* 자식 요소들의 float 속성 해제 */
-        }
-
-        /* 5. 챕터별 카드 디자인 (Float 레이아웃 응용 - 3단 가로 배치) */
-        .chapter-box {
-            width: 31%;
-            float: left; /* 왼쪽부터 나란히 배치 */
-            margin-right: 3.5%; /* 박스 사이 간격 */
-            background-color: #f9f9f9;
-            border: 1px solid #ddd;
-            border-top: 4px solid #e74c3c; /* 포인트 컬러 */
-            border-radius: 5px;
-            box-sizing: border-box; /* 패딩 포함 크기 계산 */
-        }
-        /* 마지막 박스는 오른쪽 여백 제거 */
-        .chapter-box:last-child {
-            margin-right: 0;
-        }
-        
-        .chapter-box h2 {
-            font-size: 18px;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+            background-color: #f4f7f6;
             color: #333;
-            text-align: center;
-            border-bottom: 1px solid #ddd;
-            padding-bottom: 15px;
-            margin: 15px;
+            line-height: 1.6;
         }
 
-        /* 6. 리스트 및 앵커(링크) 디자인 */
-        .chapter-box ul {
-            list-style: none; /* 기본 점(bullet) 없애기 */
-            padding: 0;
-            margin: 0 15px 15px 15px;
+        .hero-header {
+            background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+            color: white;
+            text-align: center;
+            padding: 70px 20px;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+            box-shadow: 0 10px 30px rgba(79, 70, 229, 0.15);
+            margin-bottom: 50px;
         }
-        .chapter-box ul li {
-            margin-bottom: 5px;
+        .hero-header h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 10px; }
+        .hero-header p { font-size: 1.1rem; color: rgba(255, 255, 255, 0.9); }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .grid-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
         }
-        
-        /* 7. 상태/반응 선택자 응용 (:hover) */
-        .chapter-box a {
-            text-decoration: none; /* 밑줄 제거 */
-            color: #34495e;
-            display: block; /* 블록 요소로 만들어 클릭 영역 확장 */
-            padding: 8px 10px;
+
+        .chapter-card {
             background-color: white;
-            border: 1px solid #eee;
-            border-radius: 4px;
-            font-size: 13px;
-            transition: all 0.3s ease; /* 부드러운 애니메이션 효과 */
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02), 0 10px 15px rgba(0, 0, 0, 0.03);
+            border: 1px solid #f0f0f0;
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
         }
-        .chapter-box a:hover {
-            background-color: #e74c3c; /* 마우스 올리면 빨간색 배경 */
-            color: white; /* 글자는 흰색으로 */
-            padding-left: 15px; /* 글자가 살짝 오른쪽으로 이동하는 효과 */
+        .chapter-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.05), 0 20px 30px rgba(79, 70, 229, 0.08);
         }
 
-        /* 8. 하단 푸터 */
-        footer {
-            background-color: #f1f2f6;
+        .homework-card { border: 2px solid #ef4444; background-color: #fef2f2; }
+
+        .card-header {
+            margin-bottom: 15px;
+            border-bottom: 2px dashed #f1f5f9;
+            padding-bottom: 15px;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: #e0e7ff;
+            color: #4338ca;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .badge.red { background-color: #fee2e2; color: #b91c1c; }
+
+        .card-header h2 { font-size: 1.3rem; color: #1e293b; font-weight: 700; }
+
+        .section-title {
+            font-size: 0.95rem;
+            font-weight: 800;
+            margin: 15px 0 10px 0;
+            padding-left: 5px;
+        }
+        .section-practice { color: #0ea5e9; }
+        .section-assignment { color: #ef4444; }
+
+        .link-list { list-style: none; margin-bottom: 10px; flex-grow: 1; }
+        .link-list li { margin-bottom: 8px; }
+        .link-list a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: #475569;
+            font-size: 0.95rem;
+            padding: 10px 14px;
+            background-color: #f8fafc;
+            border-radius: 8px;
+            transition: all 0.25s ease;
+            border: 1px solid transparent;
+        }
+        .link-list a::before { content: '📄'; margin-right: 10px; font-size: 1.1rem; }
+        .link-list a:hover { background-color: #4f46e5; color: white; transform: translateX(5px); }
+
+        .site-footer {
             text-align: center;
-            padding: 15px;
-            color: #7f8c8d;
-            font-size: 13px;
-            clear: both; /* float 영향 완전히 제거 */
+            padding: 50px 20px;
+            margin-top: 60px;
+            color: #94a3b8;
+            font-size: 0.9rem;
+            border-top: 1px solid #e2e8f0;
         }
     </style>
 </head>
-
 <body>
-    <div id="page-wrapper">
-        
-        <!-- 머리말 영역 -->
-        <header>
-            <h1>최명우의 홈페이지</h1>
-            <p>HTML5 & CSS 웹 프로그래밍 실습 과제 모음</p>
-        </header>
 
-        <!-- 본문 영역 -->
-        <div id="content">
+    <header class="hero-header">
+        <h1>최명우의 웹 포트폴리오</h1>
+        <p>HTML5 & CSS 웹 프로그래밍 실습 및 과제 저장소</p>
+    </header>
 
-            <!-- Chapter 2 영역 -->
-            <section class="chapter-box">
-                <h2>Chapter 2<br><span style="font-size:14px; color:#7f8c8d;">HTML 기본 구조</span></h2>
-                <ul>
-                    <li><a href="Chapter2/2HTMLPAGEWITHSTYLE.html">2HTMLPAGEWITHSTYLE.html</a></li>
-                    <li><a href="Chapter2/4HTMLPAGEWITHSTYLE.html">4HTMLPAGEWITHSTYLE.html</a></li>
-                    <li><a href="Chapter2/5HTMLPAGEWITHSTYLE.html">5HTMLPAGEWITHSTYLE.html</a></li>
-                </ul>
-            </section>
-            
-            <!-- Chapter 3 영역 -->
-            <section class="chapter-box">
-                <h2>Chapter 3<br><span style="font-size:14px; color:#7f8c8d;">텍스트 태그</span></h2>
-                <ul>
-                    <!-- # 기호를 모두 제거했습니다 -->
-                    <li><a href="Chapter3/1text_header.html">1text_header.html</a></li>
-                    <li><a href="Chapter3/3text_content.html">3text_content.html</a></li>
-                    <li><a href="Chapter3/5_text_anchor.html">5_text_anchor.html</a></li>
-                </ul>
-            </section>
+    <main class="container">
+        <div class="grid-wrapper">
 
-            <!-- Chapter 4 영역 -->
-            <section class="chapter-box">
-                <h2>Chapter 4<br><span style="font-size:14px; color:#7f8c8d;">폼과 공간 분할</span></h2>
-                <ul>
-                    <li><a href="Chapter4/1form_basic.html">1form_basic.html</a></li>
-                    <li><a href="Chapter4/2note_formLabel.html">2note_formLabel.html</a></li>
-                    <li><a href="Chapter4/4form_selectBasic.html">4form_selectBasic.html</a></li>
-                    <li><a href="Chapter4/8note_textarea.html">8note_textarea.html</a></li>
-                    <li><a href="Chapter4/9space_block.html">9space_block.html</a></li>
-                    <li><a href="Chapter4/12space_semanticless.html">12space_semanticless.html</a></li>
-                    <li><a href="Chapter4/13space_semanticless.html">13space_semanticless.html</a></li>
+            <!-- 📝 요청하신 단일 과제 영역 -->
+            <article class="chapter-card homework-card">
+                <div class="card-header">
+                    <span class="badge red">과제</span>
+                    <h2>웹 프로그래밍 과제</h2>
+                </div>
+                <div class="section-title section-assignment">📝 [과제]</div>
+                <ul class="link-list">
+                    <li><a href="과제/과제1.html">과제1.html</a></li>
                 </ul>
-            </section>
+            </article>
 
-            <!-- Chapter 5 영역 -->
-            <section class="chapter-box">
-                <h2>Chapter 5<br><span style="font-size:14px; color:#7f8c8d;">CSS 선택자</span></h2>
-                <ul>
-                    <li><a href="Chapter5/1selector_tagidclass.html">1selector_tagidclass.html</a></li>
-                    <li><a href="Chapter5/9attribute_basic.html">9attribute_basic.html</a></li>
-                    <li><a href="Chapter5/11dece_descendants.html">11dece_descendants.html</a></li>
-                    <li><a href="Chapter5/14etc_action.html">14etc_action.html</a></li>
+            <!-- 💻 Chapter 2 ~ 8 수업 실습 -->
+            <article class="chapter-card">
+                <div class="card-header">
+                    <span class="badge">Chapter 2</span>
+                    <h2>HTML 기본 구조</h2>
+                </div>
+                <div class="section-title section-practice">💻 [수업 실습]</div>
+                <ul class="link-list">
+                    <li><a href="Chapter_2/2HTMLPAGEWITHSTYLE.html">2HTMLPAGEWITHSTYLE</a></li>
+                    <li><a href="Chapter_2/4HTMLPAGEWITHSTYLE.html">4HTMLPAGEWITHSTYLE</a></li>
+                    <li><a href="Chapter_2/5HTMLPAGEWITHSTYLE.html">5HTMLPAGEWITHSTYLE</a></li>
+                    <li><a href="Chapter_2/7HTMLPAGEWITHSTYLE.html">7HTMLPAGEWITHSTYLE</a></li>
+                    <li><a href="Chapter_2/8HTMLPAGEWITHSTYLE.html">8HTMLPAGEWITHSTYLE</a></li>
+                    <li><a href="Chapter_2/9HTMLPAGEWITHSTYLE.html">9HTMLPAGEWITHSTYLE</a></li>
                 </ul>
-            </section>
+            </article>
+
+            <article class="chapter-card">
+                <div class="card-header">
+                    <span class="badge">Chapter 3</span>
+                    <h2>텍스트 태그</h2>
+                </div>
+                <div class="section-title section-practice">💻 [수업 실습]</div>
+                <ul class="link-list">
+                    <li><a href="Chapter_3/1text_header.html">1text_header</a></li>
+                    <li><a href="Chapter_3/3text_content.html">3text_content</a></li>
+                    <li><a href="Chapter_3/5_text_anchor.html">5_text_anchor</a></li>
+                    <li><a href="Chapter_3/10nested_list.html">10nested_list</a></li>
+                    <li><a href="Chapter_3/11table_basic.html">11table_basic</a></li>
+                    <li><a href="Chapter_3/12table_cell.html">12table_cell</a></li>
+                    <li><a href="Chapter_3/13table_span.html">13table_span</a></li>
+                    <li><a href="Chapter_3/14image_basic.html">14image_basic</a></li>
+                </ul>
+            </article>
+
+            <article class="chapter-card">
+                <div class="card-header">
+                    <span class="badge">Chapter 4</span>
+                    <h2>폼과 공간 분할</h2>
+                </div>
+                <div class="section-title section-practice">💻 [수업 실습]</div>
+                <ul class="link-list">
+                    <li><a href="Chapter_4/1form_basic.html">1form_basic</a></li>
+                    <li><a href="Chapter_4/2note_formLabel.html">2note_formLabel</a></li>
+                    <li><a href="Chapter_4/4form_selectBasic.html">4form_selectBasic</a></li>
+                    <li><a href="Chapter_4/8note_textarea.html">8note_textarea</a></li>
+                    <li><a href="Chapter_4/9space_block.html">9space_block</a></li>
+                    <li><a href="Chapter_4/12space_semanticless.html">12space_semanticless</a></li>
+                    <li><a href="Chapter_4/13space_semanticless.html">13space_semanticless</a></li>
+                </ul>
+            </article>
+
+            <article class="chapter-card">
+                <div class="card-header">
+                    <span class="badge">Chapter 5</span>
+                    <h2>CSS 선택자</h2>
+                </div>
+                <div class="section-title section-practice">💻 [수업 실습]</div>
+                <ul class="link-list">
+                    <li><a href="Chapter_5/1selector_tagidclass.html">1selector_tagidclass</a></li>
+                    <li><a href="Chapter_5/9attribute_basic.html">9attribute_basic</a></li>
+                    <li><a href="Chapter_5/11dece_descendants.html">11dece_descendants</a></li>
+                    <li><a href="Chapter_5/14etc_action.html">14etc_action</a></li>
+                    <li><a href="Chapter_5/16etc_stucture.html">16etc_stucture.html</a></li>
+                    <li><a href="Chapter_5/17dtx_stucturefalse.html">17dtx_stucturefalse.html</a></li>
+                    <li><a href="Chapter_5/19CSS3Unit_em.html">19CSS3Unit_em</a></li>
+                </ul>
+            </article>
+
+            <article class="chapter-card">
+                <div class="card-header">
+                    <span class="badge">Chapter 6</span>
+                    <h2>박스 모델과 배경</h2>
+                </div>
+                <div class="section-title section-practice">💻 [수업 실습]</div>
+                <ul class="link-list">
+                    <li><a href="Chapter_6/1_box_widthHeight.html">1_box_widthHeight</a></li>
+                    <li><a href="Chapter_6/5border_basic.html">5border_basic</a></li>
+                    <li><a href="Chapter_6/8display_none.html">8display_none</a></li>
+                    <li><a href="Chapter_6/12display_inlineWithMargin.html">12display_inlineWithMargin</a></li>
+                    <li><a href="Chapter_6/13display_inline-blockWithhMargin.html">13display_inline-blockWithhMargin</a></li>
+                    <li><a href="Chapter_6/14background_image.html">14background_image</a></li>
+                    <li><a href="Chapter_6/19background_repeatNone.html">19background_repeatNone</a></li>
+                    <li><a href="Chapter_6/24font_size.html">24font_size</a></li>
+                    <li><a href="Chapter_6/28font_styleWeight.html">28font_styleWeight</a></li>
+                    <li><a href="Chapter_6/34position_absolute.html">34position_absolute</a></li>
+                </ul>
+            </article>
+
+            <article class="chapter-card">
+                <div class="card-header">
+                    <span class="badge">Chapter 7</span>
+                    <h2>레이아웃과 포지셔닝</h2>
+                </div>
+                <div class="section-title section-practice">💻 [수업 실습]</div>
+                <ul class="link-list">
+                    <li><a href="Chapter_7/1floatWithOverflow1.html">1floatWithOverflow1</a></li>
+                    <li><a href="Chapter_7/2noteclear.html">2noteclear</a></li>
+                    <li><a href="Chapter_7/3marginWidth copy.html">3marginWidth copy</a></li>
+                    <li><a href="Chapter_7/4oneTrueLayout.html">4oneTrueLayout</a></li>
+                    <li><a href="Chapter_7/5note_flex.html">5note_flex</a></li>
+                    <li><a href="Chapter_7/6absolutePosition.html">6absolutePosition</a></li>
+                    <li><a href="Chapter_7/7absolutePosition_align.html">7absolutePosition_align</a></li>
+                    <li><a href="Chapter_7/8fixedBar.html">8fixedBar</a></li>
+                    <li><a href="Chapter_7/9ellipsis.html">9ellipsis</a></li>
+                </ul>
+            </article>
+
+            <article class="chapter-card">
+                <div class="card-header">
+                    <span class="badge">Chapter 8</span>
+                    <h2>반응형 웹</h2>
+                </div>
+                <div class="section-title section-practice">💻 [수업 실습]</div>
+                <ul class="link-list">
+                    <li><a href="Chapter_8/1without_meta.html">1without_meta</a></li>
+                    <li><a href="Chapter_8/2with_meta.html">2with_meta</a></li>
+                    <li><a href="Chapter_8/2_1note_meta.html">2_1note_meta</a></li>
+                    <li><a href="Chapter_8/3at_media_rule.html">3at_media_rule</a></li>
+                    <li><a href="Chapter_8/4media_atribute.html">4media_atribute</a></li>
+                    <li><a href="Chapter_8/7media_feature.html">7media_feature</a></li>
+                    <li><a href="Chapter_8/9pattern1.html">9pattern1</a></li>
+                    <li><a href="Chapter_8/10pattern2.html">10pattern2.html</a></li>
+                    <li><a href="Chapter_8/11pattern3.html">11pattern3.html</a></li>
+                    <li><a href="Chapter_8/12pattern4.html">12pattern4.html</a></li>
+                </ul>
+            </article>
 
         </div>
+    </main>
 
-        <!-- 꼬리말 영역 -->
-        <footer>
-            &copy; 2026101111 최명우. All rights reserved.
-        </footer>
+    <footer class="site-footer">
+        <p>&copy; 2026101111 최명우. All rights reserved.</p>
+    </footer>
 
-    </div>
 </body>
 </html>
