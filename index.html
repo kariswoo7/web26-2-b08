@@ -94,8 +94,10 @@
             border-radius: 8px;
             transition: all 0.25s ease;
             border: 1px solid transparent;
+            word-break: break-all;
         }
-        .link-list a::before { content: '📄'; margin-right: 10px; font-size: 1.1rem; }
+        .link-list a::before { content: '📄'; margin-right: 10px; font-size: 1.1rem; flex-shrink: 0; }
+        .link-list a.doc-link::before { content: '📝'; }
         .link-list a:hover { background-color: #4f46e5; color: white; transform: translateX(5px); }
 
         .site-footer {
@@ -112,25 +114,33 @@
 
     <header class="hero-header">
         <h1>최명우의 웹 포트폴리오</h1>
-        <p>HTML5 & CSS 웹 프로그래밍 실습 및 과제 저장소</p>
+        <p>HTML5, CSS &amp; JavaScript 웹 프로그래밍 실습 및 과제 저장소</p>
     </header>
 
     <main class="container">
         <div class="grid-wrapper">
 
-            <!-- 📝 요청하신 단일 과제 영역 -->
+            <!-- 📝 과제 영역 -->
             <article class="chapter-card homework-card">
                 <div class="card-header">
                     <span class="badge red">과제</span>
                     <h2>웹 프로그래밍 과제</h2>
                 </div>
-                <div class="section-title section-assignment">📝 [과제]</div>
+                <div class="section-title section-assignment">📝 [과제 1]</div>
                 <ul class="link-list">
                     <li><a href="과제/과제1.html">과제1.html</a></li>
                 </ul>
+
+                <div class="section-title section-assignment">📝 [개인 과제 - jQuery 웹페이지]</div>
+                <ul class="link-list">
+                    <li><a href="과제/js_css.html">교재 완성 예제 (js_css_html_2026101111.html)</a></li>
+                    <li><a href="과제/창작.html">개인 창작 페이지 - BREW LOG (창작-v2.html)</a></li>
+                    <li><a href="학습기록.docx" class="doc-link" download>개인별 jQuery 학습기록 (학습기록.docx)</a></li>
+                    <li><a href="학습기록.pdf" class="doc-link" download>개인별 jQuery 학습기록 (학습기록.pdf)</a></li>
+                </ul>
             </article>
 
-            <!-- 💻 Chapter 2 ~ 8 수업 실습 -->
+            <!-- 💻 Chapter 2 ~ 11 수업 실습 -->
             <article class="chapter-card">
                 <div class="card-header">
                     <span class="badge">Chapter 2</span>
@@ -154,14 +164,14 @@
                 </div>
                 <div class="section-title section-practice">💻 [수업 실습]</div>
                 <ul class="link-list">
-                    <li><a href="Chapter_3/1text_header.html">1text_header</a></li>
-                    <li><a href="Chapter_3/3text_content.html">3text_content</a></li>
-                    <li><a href="Chapter_3/5_text_anchor.html">5_text_anchor</a></li>
-                    <li><a href="Chapter_3/10nested_list.html">10nested_list</a></li>
-                    <li><a href="Chapter_3/11table_basic.html">11table_basic</a></li>
-                    <li><a href="Chapter_3/12table_cell.html">12table_cell</a></li>
-                    <li><a href="Chapter_3/13table_span.html">13table_span</a></li>
-                    <li><a href="Chapter_3/14image_basic.html">14image_basic</a></li>
+                    <li><a href="chapter3/1text_header.html">1text_header.html</a></li>
+                    <li><a href="chapter3/3text_contet.html">3text_contet.html</a></li>
+                    <li><a href="chapter3/5text_anchor.html">5text_anchor.html</a></li>
+                    <li><a href="chapter3/10nested_list.html">10nested_list.html</a></li>
+                    <li><a href="chapter3/11table_basic.html">11table_basic.html</a></li>
+                    <li><a href="chapter3/12table_cell.html">12table_cell.html</a></li>
+                    <li><a href="chapter3/13table_span.html">13table_span.html</a></li>
+                    <li><a href="chapter3/14image_basic.html">14image_basic.html</a></li>
                 </ul>
             </article>
 
@@ -172,13 +182,12 @@
                 </div>
                 <div class="section-title section-practice">💻 [수업 실습]</div>
                 <ul class="link-list">
-                    <li><a href="Chapter_4/1form_basic.html">1form_basic</a></li>
-                    <li><a href="Chapter_4/2note_formLabel.html">2note_formLabel</a></li>
-                    <li><a href="Chapter_4/4form_selectBasic.html">4form_selectBasic</a></li>
-                    <li><a href="Chapter_4/8note_textarea.html">8note_textarea</a></li>
-                    <li><a href="Chapter_4/9space_block.html">9space_block</a></li>
-                    <li><a href="Chapter_4/12space_semanticless.html">12space_semanticless</a></li>
-                    <li><a href="Chapter_4/13space_semanticless.html">13space_semanticless</a></li>
+                    <li><a href="chapter4/1form_basic.html">1form_basic.html</a></li>
+                    <li><a href="chapter4/2note_formLabel.html">2note_formLabel.html</a></li>
+                    <li><a href="chapter4/4form_selecBasic.html">4form_selecBasic.html</a></li>
+                    <li><a href="chapter4/8note_textarea.html">8note_textarea.html</a></li>
+                    <li><a href="chapter4/9space_block.html">9space_block.html</a></li>
+                    <li><a href="chapter4/12space_semantic.html">12space_semantic.html</a></li>
                 </ul>
             </article>
 
@@ -189,13 +198,13 @@
                 </div>
                 <div class="section-title section-practice">💻 [수업 실습]</div>
                 <ul class="link-list">
-                    <li><a href="Chapter_5/1selector_tagidclass.html">1selector_tagidclass</a></li>
-                    <li><a href="Chapter_5/9attribute_basic.html">9attribute_basic</a></li>
-                    <li><a href="Chapter_5/11dece_descendants.html">11dece_descendants</a></li>
-                    <li><a href="Chapter_5/14etc_action.html">14etc_action</a></li>
-                    <li><a href="Chapter_5/16etc_stucture.html">16etc_stucture.html</a></li>
-                    <li><a href="Chapter_5/17dtx_stucturefalse.html">17dtx_stucturefalse.html</a></li>
-                    <li><a href="Chapter_5/19CSS3Unit_em.html">19CSS3Unit_em</a></li>
+                    <li><a href="chapter5/1selector_tagidclass.html">1selector_tagidclass.html</a></li>
+                    <li><a href="chapter5/9attribute_basic.html">9attribute_basic.html</a></li>
+                    <li><a href="chapter5/11desc_descendants.html">11desc_descendants.html</a></li>
+                    <li><a href="chapter5/14etc_action.html">14etc_action.html</a></li>
+                    <li><a href="chapter5/16etc_structure.html">16etc_structure.html</a></li>
+                    <li><a href="chapter5/17etc_structuefalse.html">17etc_structuefalse.html</a></li>
+                    <li><a href="chapter5/19CSS3Unit_em.html">19CSS3Unit_em.html</a></li>
                 </ul>
             </article>
 
@@ -206,16 +215,19 @@
                 </div>
                 <div class="section-title section-practice">💻 [수업 실습]</div>
                 <ul class="link-list">
-                    <li><a href="Chapter_6/1_box_widthHeight.html">1_box_widthHeight</a></li>
-                    <li><a href="Chapter_6/5border_basic.html">5border_basic</a></li>
-                    <li><a href="Chapter_6/8display_none.html">8display_none</a></li>
-                    <li><a href="Chapter_6/12display_inlineWithMargin.html">12display_inlineWithMargin</a></li>
-                    <li><a href="Chapter_6/13display_inline-blockWithhMargin.html">13display_inline-blockWithhMargin</a></li>
-                    <li><a href="Chapter_6/14background_image.html">14background_image</a></li>
-                    <li><a href="Chapter_6/19background_repeatNone.html">19background_repeatNone</a></li>
-                    <li><a href="Chapter_6/24font_size.html">24font_size</a></li>
-                    <li><a href="Chapter_6/28font_styleWeight.html">28font_styleWeight</a></li>
-                    <li><a href="Chapter_6/34position_absolute.html">34position_absolute</a></li>
+                    <li><a href="chapter6/1_box_widthHeight.html">1_box_widthHeight.html</a></li>
+                    <li><a href="chapter6/5border_basic.html">5border_basic.html</a></li>
+                    <li><a href="chapter6/8display_none.html">8display_none.html</a></li>
+                    <li><a href="chapter6/12display_inlineWithMargin.html">12display_inlineWithMargin.html</a></li>
+                    <li><a href="chapter6/13display_inline-blockWithhMargin.html">13display_inline-blockWithhMargin.html</a></li>
+                    <li><a href="chapter6/14background_image.html">14background_image.html</a></li>
+                    <li><a href="chapter6/19background_repeatNone.html">19background_repeatNone.html</a></li>
+                    <li><a href="chapter6/24font_size.html">24font_size.html</a></li>
+                    <li><a href="chapter6/28font_styleWeight.html">28font_styleWeight.html</a></li>
+                    <li><a href="chapter6/34position_absolute.html">34position_absolute.html</a></li>
+                    <li><a href="chapter6/37position_fomulaBasic.html">37position_fomulaBasic.html</a></li>
+                    <li><a href="chapter6/43float_basic.html">43float_basic.html</a></li>
+                    <li><a href="chapter6/48shadow_textShadow.html">48shadow_textShadow.html</a></li>
                 </ul>
             </article>
 
@@ -226,15 +238,15 @@
                 </div>
                 <div class="section-title section-practice">💻 [수업 실습]</div>
                 <ul class="link-list">
-                    <li><a href="Chapter_7/1floatWithOverflow1.html">1floatWithOverflow1</a></li>
-                    <li><a href="Chapter_7/2noteclear.html">2noteclear</a></li>
-                    <li><a href="Chapter_7/3marginWidth copy.html">3marginWidth copy</a></li>
-                    <li><a href="Chapter_7/4oneTrueLayout.html">4oneTrueLayout</a></li>
-                    <li><a href="Chapter_7/5note_flex.html">5note_flex</a></li>
-                    <li><a href="Chapter_7/6absolutePosition.html">6absolutePosition</a></li>
-                    <li><a href="Chapter_7/7absolutePosition_align.html">7absolutePosition_align</a></li>
-                    <li><a href="Chapter_7/8fixedBar.html">8fixedBar</a></li>
-                    <li><a href="Chapter_7/9ellipsis.html">9ellipsis</a></li>
+                    <li><a href="chapter7/1floatWithOverflow1.html">1floatWithOverflow1.html</a></li>
+                    <li><a href="chapter7/2noteclear.html">2noteclear.html</a></li>
+                    <li><a href="chapter7/3marginWidth.html">3marginWidth.html</a></li>
+                    <li><a href="chapter7/4oneTrueLayout.html">4oneTrueLayout.html</a></li>
+                    <li><a href="chapter7/5note_flex.html">5note_flex.html</a></li>
+                    <li><a href="chapter7/6absolutePosition.html">6absolutePosition.html</a></li>
+                    <li><a href="chapter7/7absolutePosition_align.html">7absolutePosition_align.html</a></li>
+                    <li><a href="chapter7/8fixedBar.html">8fixedBar.html</a></li>
+                    <li><a href="chapter7/9ellipsis.html">9ellipsis.html</a></li>
                 </ul>
             </article>
 
@@ -245,16 +257,116 @@
                 </div>
                 <div class="section-title section-practice">💻 [수업 실습]</div>
                 <ul class="link-list">
-                    <li><a href="Chapter_8/1without_meta.html">1without_meta</a></li>
-                    <li><a href="Chapter_8/2with_meta.html">2with_meta</a></li>
-                    <li><a href="Chapter_8/2_1note_meta.html">2_1note_meta</a></li>
-                    <li><a href="Chapter_8/3at_media_rule.html">3at_media_rule</a></li>
-                    <li><a href="Chapter_8/4media_atribute.html">4media_atribute</a></li>
-                    <li><a href="Chapter_8/7media_feature.html">7media_feature</a></li>
-                    <li><a href="Chapter_8/9pattern1.html">9pattern1</a></li>
-                    <li><a href="Chapter_8/10pattern2.html">10pattern2.html</a></li>
-                    <li><a href="Chapter_8/11pattern3.html">11pattern3.html</a></li>
-                    <li><a href="Chapter_8/12pattern4.html">12pattern4.html</a></li>
+                    <li><a href="chapter8/1without_meta.html">1without_meta.html</a></li>
+                    <li><a href="chapter8/2_1note_meta.html">2_1note_meta.html</a></li>
+                    <li><a href="chapter8/2with_meta.html">2with_meta.html</a></li>
+                    <li><a href="chapter8/3at_media_rule.html">3at_media_rule.html</a></li>
+                    <li><a href="chapter8/4media_atribute.html">4media_atribute.html</a></li>
+                    <li><a href="chapter8/7media_feature.html">7media_feature.html</a></li>
+                    <li><a href="chapter8/9pattern1.html">9pattern1.html</a></li>
+                    <li><a href="chapter8/10pattern2.html">10pattern2.html</a></li>
+                    <li><a href="chapter8/11pattern3.html">11pattern3.html</a></li>
+                    <li><a href="chapter8/12pattern4.html">12pattern4.html</a></li>
+                </ul>
+            </article>
+
+            <article class="chapter-card">
+                <div class="card-header">
+                    <span class="badge">Chapter 9</span>
+                    <h2>자바스크립트 기본 문법</h2>
+                </div>
+                <div class="section-title section-practice">💻 [수업 실습]</div>
+                <ul class="link-list">
+                    <li><a href="chapter9/1output_alert.html">1output_alert.html</a></li>
+                    <li><a href="chapter9/3variable_use.html">3variable_use.html</a></li>
+                    <li><a href="chapter9/4output_alert.html">4output_alert.html</a></li>
+                    <li><a href="chapter9/5condition_getDate.html">5condition_getDate.html</a></li>
+                    <li><a href="chapter9/6condition_date.html">6condition_date.html</a></li>
+                    <li><a href="chapter9/7condition_else.html">7condition_else.html</a></li>
+                    <li><a href="chapter9/8condition_duplication.html">8condition_duplication.html</a></li>
+                    <li><a href="chapter9/9condition_ifelseif.html">9condition_ifelseif.html</a></li>
+                    <li><a href="chapter9/10note_logic.html">10note_logic.html</a></li>
+                    <li><a href="chapter9/11array_basic.html">11array_basic.html</a></li>
+                    <li><a href="chapter9/12array_index.html">12array_index.html</a></li>
+                    <li><a href="chapter9/13note_arrayLength.html">13note_arrayLength.html</a></li>
+                    <li><a href="chapter9/14loop_while.html">14loop_while.html</a></li>
+                    <li><a href="chapter9/15loop_for.html">15loop_for.html</a></li>
+                    <li><a href="chapter9/16note_changeConditionFromOuterSpace.html">16note_changeConditionFromOuterSpace.html</a></li>
+                    <li><a href="chapter9/17loop_forSum.html">17loop_forSum.html</a></li>
+                    <li><a href="chapter9/18function_noname.html">18function_noname.html</a></li>
+                    <li><a href="chapter9/19function_name.html">19function_name.html</a></li>
+                    <li><a href="chapter9/20function_priorityBetweenNoname.html">20function_priorityBetweenNoname.html</a></li>
+                    <li><a href="chapter9/21function_priority.html">21function_priority.html</a></li>
+                    <li><a href="chapter9/22function_return.html">22function_return.html</a></li>
+                    <li><a href="chapter9/23function_callback.html">23function_callback.html</a></li>
+                    <li><a href="chapter9/24function_nonamecallback.html">24function_nonamecallback.html</a></li>
+                    <li><a href="chapter9/25object_create.html">25object_create.html</a></li>
+                    <li><a href="chapter9/26note_objectWithoutIdentifier.html">26note_objectWithoutIdentifier.html</a></li>
+                    <li><a href="chapter9/27object_withForIn.html">27object_withForIn.html</a></li>
+                    <li><a href="chapter9/28object_this.html">28object_this.html</a></li>
+                </ul>
+            </article>
+
+            <article class="chapter-card">
+                <div class="card-header">
+                    <span class="badge">Chapter 10</span>
+                    <h2>문서 객체 모델 (DOM)</h2>
+                </div>
+                <div class="section-title section-practice">💻 [수업 실습]</div>
+                <ul class="link-list">
+                    <li><a href="chapter10/1dom_basic.html">1dom_basic.html</a></li>
+                    <li><a href="chapter10/2dom_fault.html">2dom_fault.html</a></li>
+                    <li><a href="chapter10/3dom_correct.html">3dom_correct.html</a></li>
+                    <li><a href="chapter10/4note_scriptFirst.html">4note_scriptFirst.html</a></li>
+                    <li><a href="chapter10/5dom_event.html">5dom_event.html</a></li>
+                    <li><a href="chapter10/6select_id.html">6select_id.html</a></li>
+                    <li><a href="chapter10/7select_query.html">7select_query.html</a></li>
+                    <li><a href="chapter10/8select_all.html">8select_all.html</a></li>
+                    <li><a href="chapter10/9control_text.html">9control_text.html</a></li>
+                    <li><a href="chapter10/10control_style.html">10control_style.html</a></li>
+                    <li><a href="chapter10/11control_attribute.html">11control_attribute.html</a></li>
+                    <li><a href="chapter10/12control_body.html">12control_body.html</a></li>
+                    <li><a href="chapter10/13dom_clock.html">13dom_clock.html</a></li>
+                    <li><a href="chapter10/14event_inline.html">14event_inline.html</a></li>
+                    <li><a href="chapter10/15event_inlineWithScript.html">15event_inlineWithScript.html</a></li>
+                    <li><a href="chapter10/16event_tradition.html">16event_tradition.html</a></li>
+                    <li><a href="chapter10/17note_eventOrigin.html">17note_eventOrigin.html</a></li>
+                    <li><a href="chapter10/18event_object.html">18event_object.html</a></li>
+                    <li><a href="chapter10/19event_default.html">19event_default.html</a></li>
+                </ul>
+            </article>
+
+            <article class="chapter-card">
+                <div class="card-header">
+                    <span class="badge">Chapter 11</span>
+                    <h2>jQuery 라이브러리</h2>
+                </div>
+                <div class="section-title section-practice">💻 [수업 실습]</div>
+                <ul class="link-list">
+                    <li><a href="chapter11/1jquery_basic.html">1jquery_basic.html</a></li>
+                    <li><a href="chapter11/2jquery_select.html">2jquery_select.html</a></li>
+                    <li><a href="chapter11/3jqControl_attrGet.html">3jqControl_attrGet.html</a></li>
+                    <li><a href="chapter11/4jqControl_attrSetBasic.html">4jqControl_attrSetBasic.html</a></li>
+                    <li><a href="chapter11/5jqControl_attrSetObject.html">5jqControl_attrSetObject.html</a></li>
+                    <li><a href="chapter11/6jqControl_attrSetFunction.html">6jqControl_attrSetFunction.html</a></li>
+                    <li><a href="chapter11/7note_chain.html">7note_chain.html</a></li>
+                    <li><a href="chapter11/8jqControl_styleSetBasic.html">8jqControl_styleSetBasic.html</a></li>
+                    <li><a href="chapter11/9jqControl_styleSetObject.html">9jqControl_styleSetObject.html</a></li>
+                    <li><a href="chapter11/10jqControl_styleSetFunction.html">10jqControl_styleSetFunction.html</a></li>
+                    <li><a href="chapter11/11jqControl_textHtmlSet.html">11jqControl_textHtmlSet.html</a></li>
+                    <li><a href="chapter11/12jqControl_textHtmlGet.html">12jqControl_textHtmlGet.html</a></li>
+                    <li><a href="chapter11/13jqControl_classSet.html">13jqControl_classSet.html</a></li>
+                    <li><a href="chapter11/14jqEvent_click.html">14jqEvent_click.html</a></li>
+                    <li><a href="chapter11/15jqEvent_hover.html">15jqEvent_hover.html</a></li>
+                    <li><a href="chapter11/16jqEvent_on.html">16jqEvent_on.html</a></li>
+                    <li><a href="chapter11/17jqEvent_withObject.html">17jqEvent_withObject.html</a></li>
+                    <li><a href="chapter11/18jqEvent_preventDefault.html">18jqEvent_preventDefault.html</a></li>
+                    <li><a href="chapter11/19note_validate.html">19note_validate.html</a></li>
+                    <li><a href="chapter11/20jqAnimate_fade.html">20jqAnimate_fade.html</a></li>
+                    <li><a href="chapter11/21jqAnimate_animate.html">21jqAnimate_animate.html</a></li>
+                    <li><a href="chapter11/22note_animateWithChain.html">22note_animateWithChain.html</a></li>
+                    <li><a href="chapter11/23note_animateWithRelative.html">23note_animateWithRelative.html</a></li>
+                    <li><a href="chapter11/24jqAnimate_stop.html">24jqAnimate_stop.html</a></li>
                 </ul>
             </article>
 

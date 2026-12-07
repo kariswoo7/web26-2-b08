@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BREW LOG | 카공·작업하기 좋은 카페 기록장</title>
+
+    <!-- 1. 기본 초기화 및 공통 클래스 -->
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: '맑은 고딕', 'Malgun Gothic', sans-serif;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        li {
+            list-style: none;
+        }
+        .pull-left {
+            float: left;
+        }
+        .pull-right {
+            float: right;
+        }
+    </style>
+
+    <!-- 2. 페이지 기본 골격 (교재 레이아웃 구조 유지) -->
+    <style>
+        body {
+            width: 960px;
+            margin: 0 auto;
+            background: #EFECE6;
+            color: #2C2621;
+        }
+        #page-wrapper {
+            background: #FCFBF8;
+            margin: 36px 0;
+            padding: 12px 24px 24px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(60, 48, 36, 0.12);
+        }
+        #main-header {
+            padding: 32px 26px 26px;
+            border-bottom: 2px solid #3E5641;
+        }
+        .master-title {
+            font-size: 31px;
+            color: #2B3D2D;
+            letter-spacing: 1px;
+        }
+        .master-description {
+            margin-top: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #6B6257;
+        }
+    </style>
+
+    <!-- 3. 내비게이션 및 드롭다운 메뉴 -->
+    <style>
+        #main-navigation {
+            border-bottom: 1px solid #D9D2C7;
+            margin-bottom: 22px;
+            height: 42px;
+            background: #F6F2EA;
+        }
+        .outer-menu-item {
+            float: left;
+            position: relative;
+        }
+        .outer-menu-item:hover {
+            background: #3E5641;
+            color: #FFFFFF;
+        }
+        .menu-title {
+            display: block;
+            height: 42px;
+            line-height: 42px;
+            text-align: center;
+            padding: 0 18px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .inner-menu {
+            display: none;
+            position: absolute;
+            top: 42px;
+            left: 0;
+            min-width: 140px;
+            background: #FFFFFF;
+            border: 1px solid #D9D2C7;
+            box-shadow: 0 4px 10px rgba(44, 38, 33, 0.16);
+            z-index: 1000;
+            text-align: left;
+        }
+        .inner-menu-item > a {
+            display: block;
+            padding: 8px 12px;
+            font-size: 13px;
+            color: #2C2621;
+        }
+        .inner-menu-item > a:hover {
+            background: #EAE4D9;
+            color: #2B3D2D;
+            font-weight: 700;
+        }
+        .search-bar {
+            height: 42px;
+            padding: 7px 10px;
+        }
+        .input-search {
+            display: block;
+            float: left;
+            width: 150px;
+            height: 28px;
+            padding: 0 10px;
+            border: 1px solid #C8BEB0;
+            border-radius: 14px 0 0 14px;
+            background: #FFFFFF;
+            font-size: 12px;
+            color: #332C26;
+        }
+        .input-search:focus {
+            border-color: #3E5641;
+            outline: none;
+        }
+        .input-search-submit {
+            display: block;
+            float: left;
+            width: 52px;
+            height: 28px;
+            border: 1px solid #3E5641;
+            border-radius: 0 14px 14px 0;
+            margin-left: -1px;
+            background: #3E5641;
+            color: #FFFFFF;
+            font-size: 12px;
+            cursor: pointer;
+        }
+    </style>
+
+    <!-- 4. 본문(좌측) 및 사이드바(우측) 스타일 -->
+    <style>
+        #content {
+            overflow: hidden;
+        }
+        #main-section {
+            float: left;
+            width: 680px;
+        }
+        #main-aside {
+            float: right;
+            width: 210px;
+        }
+
+        /* 상단 필터 컨트롤 바 */
+        .control-box {
+            padding: 14px 16px;
+            margin-bottom: 18px;
+            background: #F4EFE6;
+            border: 1px solid #DFD7CA;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        .control-box label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #3B332C;
+            margin-right: 6px;
+        }
+        .control-box select {
+            height: 30px;
+            padding: 0 8px;
+            border: 1px solid #C8BEB0;
+            border-radius: 4px;
+            background: #FFFFFF;
+            font-size: 13px;
+            margin-right: 12px;
+        }
+        .outlet-check-label {
+            font-weight: 500 !important;
+            cursor: pointer;
+        }
+        .result-summary {
+            float: right;
+            line-height: 30px;
+            font-size: 13px;
+            color: #5A5147;
+        }
+        .result-summary strong {
+            color: #3E5641;
+        }
+
+        /* 카페 아티클 목록 */
+        .cafe-article {
+            padding: 18px 14px;
+            border-bottom: 1px solid #DDD6CA;
+        }
+        .article-header {
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+        .article-title {
+            float: left;
+            font-size: 20px;
+            color: #2B3D2D;
+        }
+        .cafe-badge {
+            float: right;
+            padding: 3px 9px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+            background: #E4ECE5;
+            color: #2B3D2D;
+        }
+        .article-meta {
+            font-size: 12px;
+            color: #7A7065;
+            margin-bottom: 10px;
+        }
+        .article-body {
+            font-size: 14px;
+            line-height: 1.65;
+            color: #3A332C;
+            margin-bottom: 12px;
+        }
+        .tag-line {
+            margin-bottom: 10px;
+            font-size: 12px;
+            color: #6B5744;
+        }
+        .cafe-actions {
+            overflow: hidden;
+        }
+        .save-spot-btn {
+            padding: 6px 12px;
+            border: 1px solid #3E5641;
+            border-radius: 4px;
+            background: #FFFFFF;
+            color: #3E5641;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .save-spot-btn.saved {
+            background: #3E5641;
+            color: #FFFFFF;
+        }
+        .no-result-box {
+            display: none;
+            padding: 30px 16px;
+            margin: 10px 0 20px;
+            text-align: center;
+            background: #F8F5EF;
+            border: 1px dashed #C8BEB0;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #776D61;
+        }
+
+        /* 나만의 방문 메모 등록 영역 */
+        .memo-section {
+            margin-top: 24px;
+            padding: 18px;
+            background: #F8F5EF;
+            border: 1px solid #DFD7CA;
+            border-radius: 6px;
+        }
+        .memo-section h2 {
+            font-size: 18px;
+            color: #2B3D2D;
+            margin-bottom: 6px;
+        }
+        .memo-desc {
+            font-size: 12px;
+            color: #6D6358;
+            margin-bottom: 14px;
+        }
+        .form-row {
+            margin-bottom: 10px;
+        }
+        .form-row label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: #3E362F;
+        }
+        .form-row input,
+        .form-row select,
+        .form-row textarea {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #C8BEB0;
+            border-radius: 4px;
+            background: #FFFFFF;
+            font-size: 13px;
+        }
+        .form-row textarea {
+            height: 74px;
+            resize: vertical;
+        }
+        .submit-memo-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            background: #8C5A3C;
+            color: #FFFFFF;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .submit-memo-btn:hover {
+            background: #73482E;
+        }
+        #memo-status {
+            min-height: 18px;
+            margin-top: 8px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        #memo-status.error {
+            color: #B43E3E;
+        }
+        #memo-status.success {
+            color: #2F6F44;
+        }
+        #memo-feed {
+            margin-top: 14px;
+        }
+        .memo-card {
+            padding: 10px 12px;
+            margin-top: 8px;
+            background: #FFFFFF;
+            border: 1px solid #E3DCD1;
+            border-radius: 4px;
+        }
+        .memo-card-head {
+            font-size: 13px;
+            font-weight: 700;
+            color: #2B3D2D;
+            margin-bottom: 4px;
+        }
+        .memo-card-body {
+            font-size: 13px;
+            color: #463E37;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        /* 사이드바 스타일 */
+        .aside-list {
+            padding: 14px 12px;
+            margin-bottom: 16px;
+            background: #F6F2EA;
+            border: 1px solid #E2DACD;
+            border-radius: 6px;
+        }
+        .aside-list > h3 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #2B3D2D;
+            padding-bottom: 8px;
+            margin-bottom: 8px;
+            border-bottom: 1px solid #DDD5C7;
+        }
+        .aside-count-text {
+            font-size: 13px;
+            margin-bottom: 8px;
+            color: #4D443C;
+        }
+        .aside-count-text strong {
+            color: #8C5A3C;
+        }
+        .aside-list li {
+            margin: 6px 0;
+            font-size: 12px;
+            color: #5A5147;
+        }
+        .aside-list li a:hover {
+            color: #3E5641;
+            text-decoration: underline;
+        }
+        #saved-cafe-list li {
+            padding: 4px 6px;
+            background: #FFFFFF;
+            border-radius: 4px;
+            border: 1px solid #E5DDD1;
+        }
+        #main-footer {
+            margin-top: 26px;
+            padding-top: 16px;
+            border-top: 1px solid #D9D2C7;
+            text-align: center;
+            font-size: 12px;
+            color: #7A7065;
+        }
+    </style>
+
+    <!-- jQuery 라이브러리 로드 -->
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            /* =========================================================
+               [기본 구조 유지] 상단 드롭다운 메뉴 hover 동작
+               - 선택자: $('.outer-menu-item')
+               - 화면 변화: 마우스를 올리면 하위 .inner-menu가 열리고 벗어나면 닫힘
+               ========================================================= */
+            $('.outer-menu-item').hover(function () {
+                $(this).find('.inner-menu').stop(true, true).slideDown(140);
+            }, function () {
+                $(this).find('.inner-menu').stop(true, true).slideUp(120);
+            });
+
+            /* =========================================================
+               [공통 함수] 검색어 + 지역 선택 + 콘센트 조건을 조합해 카페 목록 필터링
+               - 선택자: $('.cafe-article'), $('#visible-count'), $('#no-result-box')
+               - 화면 변화: 조건에 맞는 카페 아티클만 표시하고, 개수 및 안내 문구 갱신
+               ========================================================= */
+            function applyCafeFilters() {
+                var keyword = $('#cafe-keyword').val().trim().toLowerCase();
+                var area = $('#area-select').val();
+                var needOutlet = $('#outlet-only').is(':checked');
+                var shownCount = 0;
+
+                $('.cafe-article').each(function () {
+                    var $card = $(this);
+                    var searchTarget = (
+                        String($card.data('name')) + ' ' +
+                        String($card.data('area')) + ' ' +
+                        String($card.data('tags'))
+                    ).toLowerCase();
+
+                    var cardArea = String($card.data('area'));
+                    var hasOutlet = String($card.data('outlet')) === 'yes';
+
+                    var matchKeyword = searchTarget.indexOf(keyword) !== -1;
+                    var matchArea = (area === 'all') || (cardArea === area);
+                    var matchOutlet = (!needOutlet) || hasOutlet;
+
+                    var shouldShow = matchKeyword && matchArea && matchOutlet;
+                    $card.toggle(shouldShow);
+
+                    if (shouldShow) {
+                        shownCount++;
+                    }
+                });
+
+                $('#visible-count').text(shownCount);
+                $('#no-result-box').toggle(shownCount === 0);
+            }
+
+            /* =========================================================
+               [공통 함수] 사이드바 '저장한 작업 스팟' 개수 및 목록 갱신
+               - 선택자: $('.save-spot-btn.saved'), $('#saved-count'), $('#saved-cafe-list')
+               - 화면 변화: 저장된 카페 개수와 카페 이름을 사이드바 목록에 텍스트로 반영
+               ========================================================= */
+            function refreshSavedSidebar() {
+                var $savedButtons = $('.save-spot-btn.saved');
+                var $list = $('#saved-cafe-list');
+
+                $('#saved-count').text($savedButtons.length);
+                $list.empty();
+
+                if ($savedButtons.length === 0) {
+                    $('<li>').text('아직 저장한 카페가 없습니다.').appendTo($list);
+                    return;
+                }
+
+                $savedButtons.each(function () {
+                    var cafeName = $(this).closest('.cafe-article').data('name');
+                    $('<li>').text('• ' + cafeName).appendTo($list);
+                });
+            }
+
+            /* =========================================================
+               [jQuery 이벤트 1: input] 실시간 카페 검색
+               - 선택자: $('#cafe-keyword')
+               - 화면 변화: 글자를 입력하거나 지울 때마다 일치하는 카페만 즉시 표시됨
+               ========================================================= */
+            $('#cafe-keyword').on('input', function () {
+                applyCafeFilters();
+            });
+
+            /* =========================================================
+               [jQuery 이벤트 2: change] 지역 드롭다운 및 콘센트 필수 체크박스 변경
+               - 선택자: $('#area-select, #outlet-only')
+               - 화면 변화: 선택한 지역 또는 콘센트 여부 조건에 맞게 카페 목록이 즉시 분류됨
+               ========================================================= */
+            $('#area-select, #outlet-only').on('change', function () {
+                applyCafeFilters();
+            });
+
+            /* =========================================================
+               [jQuery 이벤트 3: click] 카페 스팟 저장 토글 & 메뉴 빠른 지역 필터
+               - 선택자 1: $('.save-spot-btn')
+               - 화면 변화 1: 버튼 색상·문구('☆ 스팟 저장' ↔ '★ 저장됨') 전환 및 사이드바 목록 갱신
+               - 선택자 2: $('.quick-area-link')
+               - 화면 변화 2: 드롭다운/사이드바 지역 링크 클릭 시 해당 지역 필터 자동 적용
+               ========================================================= */
+            $('.save-spot-btn').on('click', function () {
+                var $btn = $(this);
+                var isAlreadySaved = $btn.hasClass('saved');
+
+                $btn.toggleClass('saved');
+                $btn.text(isAlreadySaved ? '☆ 스팟 저장' : '★ 저장됨');
+                $btn.attr('aria-pressed', String(!isAlreadySaved));
+
+                refreshSavedSidebar();
+            });
+
+            $('.quick-area-link').on('click', function (event) {
+                event.preventDefault();
+                var targetArea = $(this).data('area');
+                $('#area-select').val(targetArea).trigger('change');
+            });
+
+            // [수정 반영] 상단 '작업 환경' 하위 메뉴 클릭 시 해당 조건 필터 자동 적용
+            $('.quick-env-link').on('click', function (event) {
+                event.preventDefault();
+                var envType = $(this).data('env');
+
+                if (envType === 'outlet') {
+                    $('#cafe-keyword').val('');
+                    $('#area-select').val('all');
+                    $('#outlet-only').prop('checked', true).trigger('change');
+                } else if (envType === 'quiet') {
+                    $('#area-select').val('all');
+                    $('#outlet-only').prop('checked', false);
+                    $('#cafe-keyword').val('조용함').trigger('input');
+                }
+            });
+
+            /* =========================================================
+               [jQuery 이벤트 4: submit] 상단 검색 폼 기본 새로고침 방지 및 방문 메모 등록
+               - 선택자 1: $('#top-search-form') -> 페이지 새로고침 막고 검색 실행
+               - 선택자 2: $('#memo-form')
+               - 화면 변화: 입력값 검증 통과 시 새 메모 카드를 .text()로 안전하게 목록 맨 위에 추가
+               ========================================================= */
+            $('#top-search-form').on('submit', function (event) {
+                event.preventDefault();
+                applyCafeFilters();
+            });
+
+            $('#memo-form').on('submit', function (event) {
+                event.preventDefault();
+
+                var cafeName = $('#memo-cafe').val().trim();
+                var scoreText = $('#memo-score').val().trim();
+                var memoBody = $('#memo-body').val().trim();
+                var scoreNum = Number(scoreText);
+                var $status = $('#memo-status');
+
+                // 1) 빈 값 검증
+                if (!cafeName || !scoreText || !memoBody) {
+                    $status.removeClass('success').addClass('error')
+                           .text('카페 이름, 집중도 점수, 방문 메모를 모두 입력해 주세요.');
+                    return;
+                }
+
+                // 2) 카페 이름 길이 검증
+                if (cafeName.length < 2 || cafeName.length > 20) {
+                    $status.removeClass('success').addClass('error')
+                           .text('카페 이름은 2자 이상 20자 이하로 입력해 주세요.');
+                    return;
+                }
+
+                // 3) 점수 범위(1~5 정수) 검증
+                if (!Number.isInteger(scoreNum) || scoreNum < 1 || scoreNum > 5) {
+                    $status.removeClass('success').addClass('error')
+                           .text('집중도 점수는 1에서 5 사이의 정수로 선택해 주세요.');
+                    return;
+                }
+
+                // 4) 메모 본문 길이 검증
+                if (memoBody.length < 5 || memoBody.length > 200) {
+                    $status.removeClass('success').addClass('error')
+                           .text('방문 메모는 5자 이상 200자 이하로 입력해 주세요.');
+                    return;
+                }
+
+                // 검증 통과: HTML 삽입 방지를 위해 .text()로 요소 생성
+                var $card = $('<div>').addClass('memo-card');
+                var $head = $('<div>').addClass('memo-card-head')
+                                      .text(cafeName + ' | 집중도 ' + scoreNum + ' / 5');
+                var $body = $('<p>').addClass('memo-card-body')
+                                    .text(memoBody);
+
+                $card.append($head, $body);
+                $('#memo-feed').prepend($card);
+
+                $status.removeClass('error').addClass('success')
+                       .text('새 카페 방문 메모가 등록되었습니다.');
+                this.reset();
+            });
+        });
+    </script>
+</head>
+<body>
+    <div id="page-wrapper">
+        <!-- 상단 헤더 -->
+        <header id="main-header">
+            <h1 class="master-title">BREW LOG</h1>
+            <h2 class="master-description">대학생을 위한 조용한 카공·노트북 작업 카페 기록장</h2>
+        </header>
+
+        <!-- 상단 내비게이션 및 드롭다운 메뉴 -->
+        <nav id="main-navigation">
+            <div class="pull-left">
+                <ul class="outer-menu">
+                    <li class="outer-menu-item">
+                        <span class="menu-title">지역별 카페</span>
+                        <ul class="inner-menu">
+                            <li class="inner-menu-item"><a href="#cafe-board" class="quick-area-link" data-area="all">전체 보기</a></li>
+                            <li class="inner-menu-item"><a href="#cafe-board" class="quick-area-link" data-area="신촌·홍대">신촌·홍대</a></li>
+                            <li class="inner-menu-item"><a href="#cafe-board" class="quick-area-link" data-area="성수·건대">성수·건대</a></li>
+                            <li class="inner-menu-item"><a href="#cafe-board" class="quick-area-link" data-area="강남·교대">강남·교대</a></li>
+                        </ul>
+                    </li>
+                    <li class="outer-menu-item">
+                        <span class="menu-title">작업 환경</span>
+                        <ul class="inner-menu">
+                            <li class="inner-menu-item"><a href="#cafe-board" class="quick-env-link" data-env="outlet">콘센트 넉넉함</a></li>
+                            <li class="inner-menu-item"><a href="#cafe-board" class="quick-env-link" data-env="quiet">조용한 분위기</a></li>
+                        </ul>
+                    </li>
+                    <li class="outer-menu-item">
+                        <span class="menu-title">기록하기</span>
+                        <ul class="inner-menu">
+                            <li class="inner-menu-item"><a href="#memo-area">방문 메모 남기기</a></li>
+                            <li class="inner-menu-item"><a href="#saved-box">저장한 스팟 보기</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="pull-right">
+                <div class="search-bar">
+                    <form id="top-search-form">
+                        <input type="text" id="cafe-keyword" class="input-search" placeholder="카페명·특징 검색" aria-label="카페 검색">
+                        <input type="submit" class="input-search-submit" value="검색">
+                    </form>
+                </div>
+            </div>
+        </nav>
+
+        <!-- 중앙 본문 및 우측 사이드바 -->
+        <div id="content">
+            <section id="main-section">
+                <!-- 필터 컨트롤 -->
+                <div class="control-box" id="cafe-board">
+                    <label for="area-select">지역</label>
+                    <select id="area-select">
+                        <option value="all">전체 지역</option>
+                        <option value="신촌·홍대">신촌·홍대</option>
+                        <option value="성수·건대">성수·건대</option>
+                        <option value="강남·교대">강남·교대</option>
+                    </select>
+
+                    <label class="outlet-check-label">
+                        <input type="checkbox" id="outlet-only"> 콘센트 많은 곳만
+                    </label>
+
+                    <span class="result-summary">표시 중 <strong id="visible-count">4</strong>곳</span>
+                </div>
+
+                <!-- 카페 추천 아티클 목록 -->
+                <div id="cafe-list">
+                    <article class="cafe-article" data-name="아카이브 로스터스" data-area="신촌·홍대" data-outlet="yes" data-tags="조용함 2층 넓은책상 와이파이">
+                        <div class="article-header">
+                            <h3 class="article-title">아카이브 로스터스</h3>
+                            <span class="cafe-badge">콘센트 많음</span>
+                        </div>
+                        <p class="article-meta">지역: 신촌·홍대 | 영업: 09:00 ~ 22:30 | 추천 메뉴: 드립 커피</p>
+                        <p class="article-body">
+                            2층 전체가 우드 톤의 넓은 공유 테이블로 되어 있어 노트북과 전공 서적을 함께 펼쳐 두고 과제하기 좋습니다. 창가 자리마다 콘센트가 비치되어 있습니다.
+                        </p>
+                        <p class="tag-line">#조용함 #넓은책상 #2층작업존</p>
+                        <div class="cafe-actions">
+                            <button type="button" class="save-spot-btn" aria-pressed="false">☆ 스팟 저장</button>
+                        </div>
+                    </article>
+
+                    <article class="cafe-article" data-name="모노톤 페이퍼 커피" data-area="성수·건대" data-outlet="yes" data-tags="새벽작업 스탠드조명 라떼">
+                        <div class="article-header">
+                            <h3 class="article-title">모노톤 페이퍼 커피</h3>
+                            <span class="cafe-badge">콘센트 많음</span>
+                        </div>
+                        <p class="article-meta">지역: 성수·건대 | 영업: 10:00 ~ 23:00 | 추천 메뉴: 오트 라떼</p>
+                        <p class="article-body">
+                            각 1인석에 개별 스탠드 조명과 2구 콘센트가 설치되어 있어 시험 기간 혼자 집중하기 알맞은 공간입니다. 잔잔한 재즈 음악이 작게 흐릅니다.
+                        </p>
+                        <p class="tag-line">#1인석 #스탠드조명 #시험기간추천</p>
+                        <div class="cafe-actions">
+                            <button type="button" class="save-spot-btn" aria-pressed="false">☆ 스팟 저장</button>
+                        </div>
+                    </article>
+
+                    <article class="cafe-article" data-name="소나무 정원 티하우스" data-area="강남·교대" data-outlet="no" data-tags="독서 필기 차분함 통창">
+                        <div class="article-header">
+                            <h3 class="article-title">소나무 정원 티하우스</h3>
+                            <span class="cafe-badge">콘센트 적음</span>
+                        </div>
+                        <p class="article-meta">지역: 강남·교대 | 영업: 11:00 ~ 21:00 | 추천 메뉴: 호지차</p>
+                        <p class="article-body">
+                            콘센트 자리는 적지만 통창 너머 정원이 보여 태블릿 필기나 독서를 하며 아이디어를 정리하기 좋습니다. 주말 오전 시간대가 특히 한산합니다.
+                        </p>
+                        <p class="tag-line">#독서추천 #통창뷰 #차분함</p>
+                        <div class="cafe-actions">
+                            <button type="button" class="save-spot-btn" aria-pressed="false">☆ 스팟 저장</button>
+                        </div>
+                    </article>
+
+                    <article class="cafe-article" data-name="브릭 스터디 라운지 카페" data-area="강남·교대" data-outlet="yes" data-tags="팀플 대형테이블 고속와이파이">
+                        <div class="article-header">
+                            <h3 class="article-title">브릭 스터디 라운지 카페</h3>
+                            <span class="cafe-badge">콘센트 많음</span>
+                        </div>
+                        <p class="article-meta">지역: 강남·교대 | 영업: 08:30 ~ 23:00 | 추천 메뉴: 콜드브루</p>
+                        <p class="article-body">
+                            안쪽 구역에 4~6인용 대형 테이블이 넉넉해 조별 과제 회의나 코딩 실습을 진행하기 좋습니다. 와이파이 속도가 안정적이고 좌석 간격이 넓습니다.
+                        </p>
+                        <p class="tag-line">#팀플가능 #고속와이파이 #넓은좌석</p>
+                        <div class="cafe-actions">
+                            <button type="button" class="save-spot-btn" aria-pressed="false">☆ 스팟 저장</button>
+                        </div>
+                    </article>
+
+                    <div id="no-result-box" class="no-result-box">
+                        조건에 맞는 카페가 없습니다. 검색어를 지우거나 필터 조건을 변경해 보세요.
+                    </div>
+                </div>
+
+                <!-- 방문 메모 등록 폼 -->
+                <section class="memo-section" id="memo-area">
+                    <h2>나만의 카페 방문 메모 등록</h2>
+                    <p class="memo-desc">직접 다녀온 카공 카페의 좌석·소음·콘센트 팁을 기록해 보세요.</p>
+
+                    <form id="memo-form">
+                        <div class="form-row">
+                            <label for="memo-cafe">카페 이름 (2~20자)</label>
+                            <input type="text" id="memo-cafe" maxlength="20" placeholder="예: 아카이브 로스터스">
+                        </div>
+
+                        <div class="form-row">
+                            <label for="memo-score">집중도 점수 (1~5)</label>
+                            <select id="memo-score">
+                                <option value="">점수를 선택하세요</option>
+                                <option value="5">5점 - 매우 조용하고 집중 잘됨</option>
+                                <option value="4">4점 - 무난하게 작업하기 좋음</option>
+                                <option value="3">3점 - 보통</option>
+                                <option value="2">2점 - 조금 소란스러움</option>
+                                <option value="1">1점 - 작업보다는 대화용</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <label for="memo-body">방문 메모 (5~200자)</label>
+                            <textarea id="memo-body" maxlength="200" placeholder="좌석 높이, 콘센트 위치, 추천 시간대 등을 적어 주세요."></textarea>
+                        </div>
+
+                        <button type="submit" class="submit-memo-btn">메모 등록</button>
+                        <p id="memo-status" role="status"></p>
+                    </form>
+
+                    <div id="memo-feed">
+                        <div class="memo-card">
+                            <div class="memo-card-head">아카이브 로스터스 | 집중도 5 / 5</div>
+                            <p class="memo-card-body">평일 오전 10시에 방문했는데 2층 창가 자리가 여유로웠고 콘센트도 바로 옆에 있어서 과제하기 편했습니다.</p>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <!-- 우측 사이드바 -->
+            <aside id="main-aside">
+                <div class="aside-list" id="saved-box">
+                    <h3>저장한 작업 스팟</h3>
+                    <p class="aside-count-text">총 <strong id="saved-count">0</strong>곳 저장됨</p>
+                    <ul id="saved-cafe-list">
+                        <li>아직 저장한 카페가 없습니다.</li>
+                    </ul>
+                </div>
+
+                <div class="aside-list">
+                    <h3>지역 바로가기</h3>
+                    <ul>
+                        <li><a href="#cafe-board" class="quick-area-link" data-area="all">전체 지역 보기</a></li>
+                        <li><a href="#cafe-board" class="quick-area-link" data-area="신촌·홍대">신촌·홍대 카페</a></li>
+                        <li><a href="#cafe-board" class="quick-area-link" data-area="성수·건대">성수·건대 카페</a></li>
+                        <li><a href="#cafe-board" class="quick-area-link" data-area="강남·교대">강남·교대 카페</a></li>
+                    </ul>
+                </div>
+
+                <div class="aside-list">
+                    <h3>사용한 jQuery 이벤트</h3>
+                    <ul>
+                        <li>input: 실시간 카페 검색</li>
+                        <li>change: 지역·콘센트 필터</li>
+                        <li>click: 스팟 저장 및 목록 반영</li>
+                        <li>submit: 방문 메모 검증·등록</li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+
+        <!-- 하단 푸터 -->
+        <footer id="main-footer">
+            BREW LOG · 개인 과제용 jQuery 카공 카페 기록 페이지
+        </footer>
+    </div>
+</body>
+</html>
